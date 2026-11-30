@@ -38,4 +38,16 @@ public class LootTableModifier {
             }
         });
     }
+
+    public static void addUsefulHats() {
+        LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
+            if (source.isBuiltin() && TARGET_LOOT_TABLE.equals(key)) {
+                LootPool.Builder poolBuilder = LootPool.builder()
+                        .rolls(ConstantLootNumberProvider.create(1))
+                        .conditionally(RandomChanceLootCondition.builder(0.2F))
+                        .with(ItemEntry.builder(Registries.ITEM.get(Identifier.of("usefulhats", "wing_helmet"))));
+                tableBuilder.pool(poolBuilder);
+            }
+        });
+    }
 }

@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import net.x7bbbbbbb.bonfires_ex.setup.BonfiresExtendedItems;
 import wehavecookies56.bonfires.items.EstusFlaskItem;
 import wehavecookies56.bonfires.setup.ComponentSetup;
 import wehavecookies56.bonfires.setup.CreativeTabSetup;
@@ -32,6 +33,7 @@ public class CreativeTabSetupMixin {
                             .filter(entry -> ((RegistryKey<?>) entry.getKey()).getValue().getNamespace().equals("bonfires"))
                             .filter(entry -> entry.getValue() != ItemSetup.estus_flask)
                             .forEach(entry -> entries.add((ItemConvertible) entry.getValue()));
+                    entries.add(BonfiresExtendedItems.KINDLING_SOUL);
                     for (int i = 3; i < 16; ++i) {
                         ItemStack stack = new ItemStack(ItemSetup.estus_flask);
                         stack.set(ComponentSetup.ESTUS, new EstusFlaskItem.Estus(i, i));

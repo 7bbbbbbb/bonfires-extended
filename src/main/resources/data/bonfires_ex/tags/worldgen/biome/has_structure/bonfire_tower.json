@@ -74,6 +74,58 @@
     {
       "id": "#c:is_windswept",
       "required": false
+    },
+    {
+      "id": "eternal_starlight:crystallized_desert",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:dark_swamp",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:glimmer_scrubland",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:lucent_mycelium_isle",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:permafrost_peaks",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:scarlet_forest",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:solaris_isles",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:starlight_dense_forest",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:starlight_forest",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:starlight_permafrost_forest",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:starlight_taiga",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:torreya_forest",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:umbral_plains",
+      "required": false
     }
   ]
 }

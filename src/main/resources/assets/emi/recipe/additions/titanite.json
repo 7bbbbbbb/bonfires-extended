@@ -1,6 +1,9 @@
 {
   "type": "emi:info",
   "stacks": [
+    "item:bonfires:titanite_shard",
+    "item:bonfires:large_titanite_shard",
+    "item:bonfires:titanite_chunk",
     "item:bonfires:titanite_slab"
   ],
   "text": "emi.info.bonfires_ex.titanite_any"

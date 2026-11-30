@@ -20,7 +20,10 @@
 		],
 		"fabric-datagen": [
 			"net.x7bbbbbbb.bonfires_ex.BonfiresExtendedDataGenerator"
-		]
+		],
+        "mixinsquared": [
+          "net.x7bbbbbbb.bonfires_ex.mixin.mixin_squared.BonfiresExtendedMixinCanceller"
+        ]
 	},
 	"mixins": [
 		"bonfires-extended.mixins.json"

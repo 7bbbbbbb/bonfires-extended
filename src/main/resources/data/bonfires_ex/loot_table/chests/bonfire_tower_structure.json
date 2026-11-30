@@ -11,6 +11,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "bonfires_ex:kindling_soul",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
           "name": "bonfires:undead_bone_shard",
           "weight": 2
         },

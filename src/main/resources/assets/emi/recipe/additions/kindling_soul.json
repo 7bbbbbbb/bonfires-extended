@@ -1,0 +1,7 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:bonfires_ex:kindling_soul"
+  ],
+  "text": "emi.info.bonfires_ex.kindling_soul"
+}

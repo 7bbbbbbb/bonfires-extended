@@ -5,11 +5,15 @@
   "mixins": [
     "BedSpawnMixin",
     "BonfireHandlerDefaultMixin",
+    "BonfireMixin",
+    "BonfireRegistryMixin",
+    "BonfireTileEntityMixin",
     "CoiledSwordFragmentItemMixin",
     "CreativeTabSetupMixin",
-    "LivingEntityMixin",
+    "ReinforceItemMixin",
     "RequestDimensionsFromServerMixin",
-    "ScreenshotUtilsMixin"
+    "ScreenshotUtilsMixin",
+    "TravelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -19,6 +23,7 @@
   },
   "client": [
     "BonfireButtonMixin",
+    "BonfireScreenKindlingMixin",
     "BonfireScreenMixin",
     "CreateBonfireScreenMixin"
   ]

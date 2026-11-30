@@ -3,6 +3,8 @@ package net.x7bbbbbbb.bonfires_ex;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
@@ -10,8 +12,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import net.x7bbbbbbb.bonfires_ex.config.BonfiresExtendedConfig;
+import net.x7bbbbbbb.bonfires_ex.kindling.KindleBonfirePayload;
+import net.x7bbbbbbb.bonfires_ex.kindling.KindlingManager;
+import net.x7bbbbbbb.bonfires_ex.setup.BonfiresExtendedComponents;
+import net.x7bbbbbbb.bonfires_ex.setup.BonfiresExtendedItems;
 import net.x7bbbbbbb.bonfires_ex.util.LootTableModifier;
 import net.x7bbbbbbb.bonfires_ex.util.PlacementRestrictionLoader;
+import net.x7bbbbbbb.bonfires_ex.util.ReinforceDamage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import wehavecookies56.bonfires.items.EstusFlaskItem;
@@ -47,6 +54,21 @@ public class BonfiresExtended implements ModInitializer {
 	public void onInitialize() {
 		LOGGER.info("[Bonfires-Ex] Modifying Bonfires mod...");
         PlacementRestrictionLoader.init();
+        BonfiresExtendedComponents.init();
+        BonfiresExtendedItems.init();
+
+        PayloadTypeRegistry.playC2S().register(KindleBonfirePayload.ID, KindleBonfirePayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(KindleBonfirePayload.ID,
+                (payload, context) -> KindlingManager.handleKindle(payload, context.player()));
+
+        // Keeps the attack damage baked into reinforced weapons in line with their reinforce level
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (server.getTicks() % 20 == 0) {
+                for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+                    ReinforceDamage.syncInventory(player);
+                }
+            }
+        });
         if (FabricLoader.getInstance().isModLoaded("surveyor")) {
             SURVEYOR_AVAILABLE = true;
         }
@@ -82,6 +104,9 @@ public class BonfiresExtended implements ModInitializer {
         }
         if (FabricLoader.getInstance().isModLoaded("reliable_gliders")) {
             LootTableModifier.addReliableGliders();
+        }
+        if (FabricLoader.getInstance().isModLoaded("usefulhats")) {
+            LootTableModifier.addUsefulHats();
         }
 
         // refill Estus fallback

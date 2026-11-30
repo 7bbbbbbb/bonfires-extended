@@ -13,4 +13,8 @@ public class BonfiresExtendedConfigModel {
     public boolean disableBedSpawn = true;
     @Sync(Option.SyncMode.OVERRIDE_CLIENT)
     public boolean disableInvalidBonfiresCheck = true;
+    @Sync(Option.SyncMode.OVERRIDE_CLIENT)
+    public int durabilityBoostPercentage = 10;
+    @Sync(Option.SyncMode.OVERRIDE_CLIENT)
+    public boolean enableKindling = true;
 }
