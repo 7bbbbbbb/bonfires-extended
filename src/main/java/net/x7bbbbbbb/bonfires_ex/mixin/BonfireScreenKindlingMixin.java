@@ -6,7 +6,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
-import net.x7bbbbbbb.bonfires_ex.util.PuffishSkillsCompat;
+import net.x7bbbbbbb.bonfires_ex.compat.PuffishSkillsCompat;
 import net.x7bbbbbbb.bonfires_ex.kindling.KindleBonfirePayload;
 import net.x7bbbbbbb.bonfires_ex.kindling.KindlingManager;
 import org.spongepowered.asm.mixin.Final;

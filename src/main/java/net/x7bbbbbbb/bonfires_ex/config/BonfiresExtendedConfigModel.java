@@ -17,4 +17,6 @@ public class BonfiresExtendedConfigModel {
     public int durabilityBoostPercentage = 10;
     @Sync(Option.SyncMode.OVERRIDE_CLIENT)
     public boolean enableKindling = true;
+    @Sync(Option.SyncMode.OVERRIDE_CLIENT)
+    public double spellPowerPerLevel = 0.5;
 }

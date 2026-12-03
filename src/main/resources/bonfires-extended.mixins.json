@@ -25,6 +25,7 @@
     "BonfireButtonMixin",
     "BonfireScreenKindlingMixin",
     "BonfireScreenMixin",
-    "CreateBonfireScreenMixin"
+    "CreateBonfireScreenMixin",
+    "ReinforceItemButtonMixin"
   ]
 }

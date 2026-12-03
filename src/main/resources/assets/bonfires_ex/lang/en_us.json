@@ -5,7 +5,7 @@
   "emi.info.bonfires_ex.ash_pile": "Obtained sometimes from mobs when burnt to death.",
   "emi.info.bonfires_ex.coiled_sword": "Place a Coiled Sword on top of a Pile of Bone and Ash to create a new Bonfire.",
   "emi.info.bonfires_ex.coiled_sword_fragment": "Hold the item and [Use] to return to the last Bonfire you rested in. Up to 6 times.",
-  "emi.info.bonfires_ex.titanite_any": "Use it to Reinforce weapons in a Bonfire.",
+  "emi.info.bonfires_ex.titanite_any": "Use it to Reinforce melee weapons in a Bonfire. Reinforced weapons will increase their durability, attack damage and spell power attributes (If available). They'll also be fully repaired.",
   "emi.info.bonfires_ex.undead_bone_shard": "It's obtained when a bonfire is destroyed by an explosion. Use it to Reinforce an Estus Flask in a Bonfire.",
   "emi.info.bonfires_ex.homeward_bone": "Hold the item and [Use] to return to the last Bonfire you rested in.",
   "emi.info.bonfires_ex.estus_shard": "Hold a Estus Shard and [Use] to increase the number of uses of an Estus Flask placed in the inventory.",
@@ -25,5 +25,9 @@
   "message.bonfires_ex.kindle.no_soul": "You need a Kindling Soul to kindle this bonfire.",
   "message.bonfires_ex.kindle.locked": "This bonfire has not been kindled enough.",
   "text.config.bonfires_ex_config.option.enableKindling": "Enable Kindling",
-  "text.config.bonfires_ex_config.option.enableKindling.tooltip": "New bonfires need Kindling Souls to enable Travel and Reinforce."
+  "text.config.bonfires_ex_config.option.enableKindling.tooltip": "New bonfires need Kindling Souls to enable Travel and Reinforce.",
+  "button.bonfires_ex.skills": "Skills",
+  "message.bonfires_ex.spawn_reminder": "Reminder: You need to set your spawn point in a Bonfire. Find one in a structure like a Village or Tower.",
+  "text.config.bonfires_ex_config.option.spellPowerPerLevel": "Reinforce Spell Power",
+  "text.config.bonfires_ex_config.option.spellPowerPerLevel.tooltip": "Spell power added per level to weapons that already have attributes from the mod (Spell Power Attributes)."
 }

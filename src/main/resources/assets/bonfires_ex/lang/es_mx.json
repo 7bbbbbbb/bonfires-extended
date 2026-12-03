@@ -5,7 +5,7 @@
   "emi.info.bonfires_ex.ash_pile": "Se obtiene a veces de mobs cuando mueren incendiados.",
   "emi.info.bonfires_ex.coiled_sword": "Colóca una Espada en espiral encima de una Pila de huesos y ceniza para crear una Hoguera.",
   "emi.info.bonfires_ex.coiled_sword_fragment": "[Usar] en la mano para regresar a la última Hoguera en la que descansaste. Hasta 6 veces.",
-  "emi.info.bonfires_ex.titanite_any": "Guárdalo en el inventario para Reforzar un arma cuerpo a cuerpo en una Hoguera.",
+  "emi.info.bonfires_ex.titanite_any": "Útil para Reforzar un arma cuerpo a cuerpo en una Hoguera. Las armas reforzadas incrementarán su durabilidad, daño de ataque y poder de hechizo (Si está disponible). También serán completamente reparadas.",
   "emi.info.bonfires_ex.undead_bone_shard": "Se obtiene cuando una Hoguera es destruida por una explosión. Guárdalo en el inventario para Reforzar un Frasco de Estus en una Hoguera.",
   "emi.info.bonfires_ex.homeward_bone": "[Usar] en la mano para regresar a la última Hoguera en la que descansaste.",
   "emi.info.bonfires_ex.estus_shard": "[Usar] Fragmento de estus en la mano para incrementar el número de usos de un Frasco de Estus colocado en el inventario.",
@@ -18,12 +18,16 @@
   "text.config.bonfires_ex_config.option.durabilityBoostPercentage.tooltip": "Porcentaje de durabilidad aumentada del item reforzado por nivel.",
   "item.bonfires_ex.kindling_soul": "Alma de Ignición",
   "button.bonfires_ex.kindle": "Avivar",
-  "tooltip.bonfires_ex.kindle.travel": "Aviva esta Hoguera %s vez/veces con un Alma de Ignición para habilitar Viaje.",
-  "tooltip.bonfires_ex.kindle.reinforce": "Aviva esta Hoguera %s vez/veces con un Alma de Ignición para habilitar Reforzar.",
+  "tooltip.bonfires_ex.kindle.travel": "Aviva esta Hoguera %s veces con un Alma de Ignición para habilitar Viaje.",
+  "tooltip.bonfires_ex.kindle.reinforce": "Aviva esta Hoguera %s veces con un Alma de Ignición para habilitar Reforzar.",
   "tooltip.bonfires_ex.kindle.use": "Consume un Alma de Ignición para avivar esta Hoguera (%s/%s).",
   "tooltip.bonfires_ex.kindle.max": "Esta Hoguera está completamente avivada.",
   "message.bonfires_ex.kindle.no_soul": "Necesitas un Alma de Ignición para avivar esta Hoguera.",
   "message.bonfires_ex.kindle.locked": "Esta Hoguera no ha sido avivada lo suficiente.",
   "text.config.bonfires_ex_config.option.enableKindling": "Habilitar Avivación",
-  "text.config.bonfires_ex_config.option.enableKindling.tooltip": "Las Hogueras nuevas requieren Almas de Ignición para habilitar Viaje y Reforzar."
+  "text.config.bonfires_ex_config.option.enableKindling.tooltip": "Las Hogueras nuevas requieren Almas de Ignición para habilitar Viaje y Reforzar.",
+  "button.bonfires_ex.skills": "Habilidades",
+  "message.bonfires_ex.spawn_reminder": "Recordatorio: Necesitas establecer tu punto de aparición en una Hoguera. Encuentra una en estructuras como Aldeas o Torres.",
+  "text.config.bonfires_ex_config.option.spellPowerPerLevel": "Reforzar Poder de Hechizo",
+  "text.config.bonfires_ex_config.option.spellPowerPerLevel.tooltip": "Poder de hechizo añadido por nivel a las armas que ya tienen atributos de poder de hechizo (Spell Power Attributes)."
 }

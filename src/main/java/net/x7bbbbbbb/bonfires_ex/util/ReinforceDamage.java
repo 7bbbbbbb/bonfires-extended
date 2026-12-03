@@ -12,13 +12,21 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.SwordItem;
 import net.minecraft.item.ToolItem;
 import net.minecraft.util.Identifier;
+import net.minecraft.component.ComponentType;
+import net.minecraft.entity.attribute.EntityAttribute;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.x7bbbbbbb.bonfires_ex.BonfiresExtended;
+import net.x7bbbbbbb.bonfires_ex.compat.SpellPowerCompat;
 import net.x7bbbbbbb.bonfires_ex.setup.BonfiresExtendedComponents;
+import org.jetbrains.annotations.Nullable;
 import wehavecookies56.bonfires.Bonfires;
 import wehavecookies56.bonfires.data.ReinforceHandler;
 import wehavecookies56.bonfires.setup.ComponentSetup;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public final class ReinforceDamage {
 
@@ -32,28 +40,59 @@ public final class ReinforceDamage {
         return item instanceof ToolItem || item instanceof SwordItem;
     }
 
+    private static final double EPSILON = 1.0E-6;
+
     public static void sync(ItemStack stack) {
         if (stack.isEmpty() || !isWeapon(stack)) {
             return;
         }
         ReinforceHandler.ReinforceLevel level = stack.get(ComponentSetup.REINFORCE_LEVEL);
-        Double appliedBoxed = stack.get(BonfiresExtendedComponents.REINFORCE_DAMAGE_BONUS);
-        if (level == null && appliedBoxed == null) {
+        Double damageBoxed = stack.get(BonfiresExtendedComponents.REINFORCE_DAMAGE_BONUS);
+        Double spellBoxed = stack.get(BonfiresExtendedComponents.REINFORCE_SPELL_POWER_BONUS);
+        if (level == null && damageBoxed == null && spellBoxed == null) {
             return;
         }
-        double applied = appliedBoxed == null ? 0.0 : appliedBoxed;
-        double perLevel = Bonfires.CONFIG.common.reinforceDamagePerLevel();
-        double target = level == null ? 0.0 : perLevel * level.level();
-        if (Math.abs(target - applied) < 1.0E-6) {
-            return;
-        }
+        int levelValue = level == null ? 0 : level.level();
+        double appliedDamage = damageBoxed == null ? 0.0 : damageBoxed;
+        double appliedSpell = spellBoxed == null ? 0.0 : spellBoxed;
+        double targetDamage = Bonfires.CONFIG.common.reinforceDamagePerLevel() * levelValue;
+        double targetSpell = BonfiresExtended.CONFIG.spellPowerPerLevel() * levelValue;
 
         AttributeModifiersComponent current = stack.getOrDefault(DataComponentTypes.ATTRIBUTE_MODIFIERS, AttributeModifiersComponent.DEFAULT);
-        stack.set(DataComponentTypes.ATTRIBUTE_MODIFIERS, shiftAttackDamage(current, target - applied));
-        if (Math.abs(target) < 1.0E-6) {
-            stack.remove(BonfiresExtendedComponents.REINFORCE_DAMAGE_BONUS);
-        } else {
-            stack.set(BonfiresExtendedComponents.REINFORCE_DAMAGE_BONUS, target);
+        AttributeModifiersComponent updated = current;
+
+        double newDamage = appliedDamage;
+        if (Math.abs(targetDamage - appliedDamage) >= EPSILON) {
+            updated = shiftAttackDamage(updated, targetDamage - appliedDamage);
+            newDamage = targetDamage;
+        }
+
+        double newSpell = appliedSpell;
+        if (Math.abs(targetSpell - appliedSpell) >= EPSILON) {
+            AttributeModifiersComponent shifted = shiftSpellPower(updated, targetSpell - appliedSpell);
+            if (shifted != null) {
+                updated = shifted;
+                newSpell = targetSpell;
+            } else {
+                newSpell = 0.0; // no spell power attributes on this weapon: nothing was boosted, remember nothing
+            }
+        }
+
+        if (updated != current) {
+            stack.set(DataComponentTypes.ATTRIBUTE_MODIFIERS, updated);
+        }
+        storeBonus(stack, BonfiresExtendedComponents.REINFORCE_DAMAGE_BONUS, newDamage);
+        storeBonus(stack, BonfiresExtendedComponents.REINFORCE_SPELL_POWER_BONUS, newSpell);
+    }
+
+    private static void storeBonus(ItemStack stack, ComponentType<Double> type, double value) {
+        Double stored = stack.get(type);
+        if (Math.abs(value) < EPSILON) {
+            if (stored != null) {
+                stack.remove(type);
+            }
+        } else if (stored == null || Math.abs(stored - value) >= EPSILON) {
+            stack.set(type, value);
         }
     }
 
@@ -87,6 +126,29 @@ public final class ReinforceDamage {
             ));
         }
         return new AttributeModifiersComponent(entries, component.showInTooltip());
+    }
+
+    @Nullable
+    private static AttributeModifiersComponent shiftSpellPower(AttributeModifiersComponent component, double delta) {
+        List<AttributeModifiersComponent.Entry> entries = new ArrayList<>(component.modifiers());
+        Set<RegistryEntry<EntityAttribute>> boosted = new HashSet<>();
+        for (int i = 0; i < entries.size(); i++) {
+            AttributeModifiersComponent.Entry entry = entries.get(i);
+            EntityAttributeModifier modifier = entry.modifier();
+            AttributeModifierSlot slot = entry.slot();
+            if (modifier.operation() != EntityAttributeModifier.Operation.ADD_VALUE
+                    || (slot != AttributeModifierSlot.MAINHAND && slot != AttributeModifierSlot.HAND && slot != AttributeModifierSlot.ANY)
+                    || !SpellPowerCompat.isSpellPowerAttribute(entry.attribute())
+                    || !boosted.add(entry.attribute())) {
+                continue;
+            }
+            entries.set(i, new AttributeModifiersComponent.Entry(
+                    entry.attribute(),
+                    new EntityAttributeModifier(modifier.id(), modifier.value() + delta, modifier.operation()),
+                    slot
+            ));
+        }
+        return boosted.isEmpty() ? null : new AttributeModifiersComponent(entries, component.showInTooltip());
     }
 
     private static int findAttackDamageEntry(List<AttributeModifiersComponent.Entry> entries) {

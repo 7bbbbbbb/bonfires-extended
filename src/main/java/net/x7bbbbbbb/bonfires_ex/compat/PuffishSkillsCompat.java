@@ -1,4 +1,4 @@
-package net.x7bbbbbbb.bonfires_ex.util;
+package net.x7bbbbbbb.bonfires_ex.compat;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.x7bbbbbbb.bonfires_ex.BonfiresExtended;

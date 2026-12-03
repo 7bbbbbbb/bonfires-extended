@@ -19,6 +19,7 @@ import net.x7bbbbbbb.bonfires_ex.setup.BonfiresExtendedItems;
 import net.x7bbbbbbb.bonfires_ex.util.LootTableModifier;
 import net.x7bbbbbbb.bonfires_ex.util.PlacementRestrictionLoader;
 import net.x7bbbbbbb.bonfires_ex.util.ReinforceDamage;
+import net.x7bbbbbbb.bonfires_ex.util.SpawnPointReminder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import wehavecookies56.bonfires.items.EstusFlaskItem;
@@ -56,6 +57,7 @@ public class BonfiresExtended implements ModInitializer {
         PlacementRestrictionLoader.init();
         BonfiresExtendedComponents.init();
         BonfiresExtendedItems.init();
+        SpawnPointReminder.init();
 
         PayloadTypeRegistry.playC2S().register(KindleBonfirePayload.ID, KindleBonfirePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(KindleBonfirePayload.ID,
