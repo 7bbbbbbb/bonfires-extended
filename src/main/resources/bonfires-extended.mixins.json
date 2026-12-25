@@ -10,6 +10,7 @@
     "BonfireTileEntityMixin",
     "CoiledSwordFragmentItemMixin",
     "CreativeTabSetupMixin",
+    "ReinforceHandlerMixin",
     "ReinforceItemMixin",
     "RequestDimensionsFromServerMixin",
     "ScreenshotUtilsMixin",

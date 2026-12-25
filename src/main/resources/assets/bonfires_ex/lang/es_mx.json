@@ -5,12 +5,13 @@
   "emi.info.bonfires_ex.ash_pile": "Se obtiene a veces de mobs cuando mueren incendiados.",
   "emi.info.bonfires_ex.coiled_sword": "Colóca una Espada en espiral encima de una Pila de huesos y ceniza para crear una Hoguera.",
   "emi.info.bonfires_ex.coiled_sword_fragment": "[Usar] en la mano para regresar a la última Hoguera en la que descansaste. Hasta 6 veces.",
-  "emi.info.bonfires_ex.titanite_any": "Útil para Reforzar un arma cuerpo a cuerpo en una Hoguera. Las armas reforzadas incrementarán su durabilidad, daño de ataque y poder de hechizo (Si está disponible). También serán completamente reparadas.",
+  "emi.info.bonfires_ex.titanite_any": "Útil para Reforzar equipamiento en una Hoguera. El equipamiento reforzado incrementará su durabilidad, ataque/armadura y poder de hechizo (Si está disponible). También será completamente reparado.",
   "emi.info.bonfires_ex.undead_bone_shard": "Se obtiene cuando una Hoguera es destruida por una explosión. Guárdalo en el inventario para Reforzar un Frasco de Estus en una Hoguera.",
   "emi.info.bonfires_ex.homeward_bone": "[Usar] en la mano para regresar a la última Hoguera en la que descansaste.",
   "emi.info.bonfires_ex.estus_shard": "[Usar] Fragmento de estus en la mano para incrementar el número de usos de un Frasco de Estus colocado en el inventario.",
   "emi.info.bonfires_ex.estus_flask": "Consúmelo para recuperar salud al instante. Descansa en una hoguera para reponer sus usos.",
   "emi.info.bonfires_ex.kindling_soul": "Se utiliza al Avivar una Hoguera, Viajar y Reforzar son habilitados en la Hoguera en la que se utilize.",
+  "text.config.bonfires_ex_config.title": "Configuración de Bonfires EX",
   "text.config.bonfires_ex_config.option.disableBedSpawn": "Desabilitar reaparicion en Cama",
   "text.config.bonfires_ex_config.option.disableInvalidBonfiresCheck": "Deshabilitar comprobación de Hogueras",
   "text.config.bonfires_ex_config.option.durabilityBoostPercentage": "Porcentaje de durabilidad incrementada",
@@ -29,5 +30,10 @@
   "button.bonfires_ex.skills": "Habilidades",
   "message.bonfires_ex.spawn_reminder": "Recordatorio: Necesitas establecer tu punto de aparición en una Hoguera. Encuentra una en estructuras como Aldeas o Torres.",
   "text.config.bonfires_ex_config.option.spellPowerPerLevel": "Reforzar Poder de Hechizo",
-  "text.config.bonfires_ex_config.option.spellPowerPerLevel.tooltip": "Poder de hechizo añadido por nivel a las armas que ya tienen atributos de poder de hechizo (Spell Power Attributes)."
+  "text.config.bonfires_ex_config.option.spellPowerPerLevel.tooltip": "Poder de hechizo añadido por nivel a las armas que ya tienen atributos de poder de hechizo (Spell Power Attributes).",
+  "text.config.bonfires_ex_config.option.rangedDamagePerLevel": "Reforzar Daño a Distancia",
+  "text.config.bonfires_ex_config.option.rangedDamagePerLevel.tooltip": "Daño a distancia añadido por nivel a las armas que ya tienen un atributo de daño a distancia del mod (Ranged Weapon API).",
+  "text.config.bonfires_ex_config.option.armorPerLevel": "Armadura por Nivel",
+  "text.config.bonfires_ex_config.option.armorPerLevel.tooltip": "Puntos de armadura añadidos por nivel de refuerzo a las piezas de armadura que ya tienen puntos de armadura. La armadura se puede reforzar mientras esto sea mayor que 0. Pon 0 para desactivar el refuerzo de armadura.",
+  "text.bonfires_ex.reinforce.armor": "Armadura"
 }

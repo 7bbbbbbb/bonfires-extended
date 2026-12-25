@@ -5,12 +5,13 @@
   "emi.info.bonfires_ex.ash_pile": "Obtained sometimes from mobs when burnt to death.",
   "emi.info.bonfires_ex.coiled_sword": "Place a Coiled Sword on top of a Pile of Bone and Ash to create a new Bonfire.",
   "emi.info.bonfires_ex.coiled_sword_fragment": "Hold the item and [Use] to return to the last Bonfire you rested in. Up to 6 times.",
-  "emi.info.bonfires_ex.titanite_any": "Use it to Reinforce melee weapons in a Bonfire. Reinforced weapons will increase their durability, attack damage and spell power attributes (If available). They'll also be fully repaired.",
+  "emi.info.bonfires_ex.titanite_any": "Use it to Reinforce equipment in a Bonfire. Reinforced equipment will increase its durability, attack/armor and spell power attributes (If available). It'll also be fully repaired.",
   "emi.info.bonfires_ex.undead_bone_shard": "It's obtained when a bonfire is destroyed by an explosion. Use it to Reinforce an Estus Flask in a Bonfire.",
   "emi.info.bonfires_ex.homeward_bone": "Hold the item and [Use] to return to the last Bonfire you rested in.",
   "emi.info.bonfires_ex.estus_shard": "Hold a Estus Shard and [Use] to increase the number of uses of an Estus Flask placed in the inventory.",
   "emi.info.bonfires_ex.estus_flask": "Consume it to instantly regain health. Rest in a Bonfire to replenish its uses.",
   "emi.info.bonfires_ex.kindling_soul": "Use it to kindle a bonfire, enabling Travel and Reinforce for the bonfire it was used on.",
+  "text.config.bonfires_ex_config.title": "Bonfires EX Config",
   "text.config.bonfires_ex_config.option.disableBedSpawn": "Disable Bed Spawn Point",
   "text.config.bonfires_ex_config.option.disableInvalidBonfiresCheck": "Disable Check for Invalid Bonfires",
   "text.config.bonfires_ex_config.option.durabilityBoostPercentage": "Durability Boost Percentage",
@@ -29,5 +30,10 @@
   "button.bonfires_ex.skills": "Skills",
   "message.bonfires_ex.spawn_reminder": "Reminder: You need to set your spawn point in a Bonfire. Find one in a structure like a Village or Tower.",
   "text.config.bonfires_ex_config.option.spellPowerPerLevel": "Reinforce Spell Power",
-  "text.config.bonfires_ex_config.option.spellPowerPerLevel.tooltip": "Spell power added per level to weapons that already have attributes from the mod (Spell Power Attributes)."
+  "text.config.bonfires_ex_config.option.spellPowerPerLevel.tooltip": "Spell power added per level to weapons that already have attributes from the mod (Spell Power Attributes).",
+  "text.config.bonfires_ex_config.option.rangedDamagePerLevel": "Reinforce Ranged Damage",
+  "text.config.bonfires_ex_config.option.rangedDamagePerLevel.tooltip": "Ranged damage added per level to weapons that already have a ranged damage attribute from the mod (Ranged Weapon API).",
+  "text.config.bonfires_ex_config.option.armorPerLevel": "Armor per Level",
+  "text.config.bonfires_ex_config.option.armorPerLevel.tooltip": "Armor points added per reinforcement level to armor pieces that already have armor points. Armor can be reinforced while this is above 0. Set to 0 to disable armor reinforcement.",
+  "text.bonfires_ex.reinforce.armor": "Armor"
 }

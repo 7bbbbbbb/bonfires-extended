@@ -22,6 +22,18 @@ public class BonfiresExtendedComponents {
             ComponentType.<Double>builder().codec(Codec.DOUBLE).packetCodec(PacketCodecs.DOUBLE).build()
     );
 
+    public static final ComponentType<Double> REINFORCE_RANGED_DAMAGE_BONUS = Registry.register(
+            Registries.DATA_COMPONENT_TYPE,
+            Identifier.of(BonfiresExtended.MOD_ID, "reinforce_ranged_damage_bonus"),
+            ComponentType.<Double>builder().codec(Codec.DOUBLE).packetCodec(PacketCodecs.DOUBLE).build()
+    );
+
+    public static final ComponentType<Double> REINFORCE_ARMOR_BONUS = Registry.register(
+            Registries.DATA_COMPONENT_TYPE,
+            Identifier.of(BonfiresExtended.MOD_ID, "reinforce_armor_bonus"),
+            ComponentType.<Double>builder().codec(Codec.DOUBLE).packetCodec(PacketCodecs.DOUBLE).build()
+    );
+
     public static void init() {
         // Loads the class so the registrations above happen while the registries are still open.
     }

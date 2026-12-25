@@ -12,37 +12,51 @@ public final class SpellPowerCompat {
 
     private static final String MOD_ID = "spell_power";
 
-    private static Set<RegistryEntry<EntityAttribute>> attributes;
+    private static boolean resolved;
+    private static final Set<RegistryEntry<EntityAttribute>> MAGIC = new HashSet<>();
+    private static final Set<RegistryEntry<EntityAttribute>> ARCHERY = new HashSet<>();
 
     private SpellPowerCompat() {
     }
 
     public static boolean isSpellPowerAttribute(RegistryEntry<EntityAttribute> attribute) {
-        if (attributes == null) {
-            attributes = resolve();
-        }
-        return attributes.contains(attribute);
+        resolve();
+        return MAGIC.contains(attribute);
+    }
+
+    public static boolean isArcheryAttribute(RegistryEntry<EntityAttribute> attribute) {
+        resolve();
+        return ARCHERY.contains(attribute);
     }
 
     @SuppressWarnings("unchecked")
-    private static Set<RegistryEntry<EntityAttribute>> resolve() {
-        Set<RegistryEntry<EntityAttribute>> result = new HashSet<>();
+    private static void resolve() {
+        if (resolved) {
+            return;
+        }
+        resolved = true;
         if (!FabricLoader.getInstance().isModLoaded(MOD_ID)) {
-            return result;
+            return;
         }
         try {
             Class<?> schoolsClass = Class.forName("net.spell_power.api.SpellSchools");
             for (Object school : (Set<?>) schoolsClass.getMethod("all").invoke(null)) {
-                boolean magic = (boolean) school.getClass().getMethod("isMagicArchetype").invoke(school);
                 Object entry = school.getClass().getMethod("getAttributeEntry").invoke(school);
-                if (magic && entry instanceof RegistryEntry<?> registryEntry) {
-                    result.add((RegistryEntry<EntityAttribute>) registryEntry);
+                if (!(entry instanceof RegistryEntry<?> registryEntry)) {
+                    continue;
+                }
+                Object archetype = school.getClass().getField("archetype").get(school);
+                String name = ((Enum<?>) archetype).name();
+                if (name.equals("MAGIC")) {
+                    MAGIC.add((RegistryEntry<EntityAttribute>) registryEntry);
+                } else if (name.equals("ARCHERY")) {
+                    ARCHERY.add((RegistryEntry<EntityAttribute>) registryEntry);
                 }
             }
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             BonfiresExtended.LOGGER.warn("Spell Power integration disabled, its API is not what was expected", e);
-            result.clear();
+            MAGIC.clear();
+            ARCHERY.clear();
         }
-        return result;
     }
 }

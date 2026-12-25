@@ -19,4 +19,8 @@ public class BonfiresExtendedConfigModel {
     public boolean enableKindling = true;
     @Sync(Option.SyncMode.OVERRIDE_CLIENT)
     public double spellPowerPerLevel = 0.5;
+    @Sync(Option.SyncMode.OVERRIDE_CLIENT)
+    public double rangedDamagePerLevel = 0.5;
+    @Sync(Option.SyncMode.OVERRIDE_CLIENT)
+    public double armorPerLevel = 0.5;
 }
